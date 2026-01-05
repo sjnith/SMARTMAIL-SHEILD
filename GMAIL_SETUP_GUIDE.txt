@@ -1,0 +1,148 @@
+# Gmail Integration Setup Guide
+
+## Step 1: Set up Google Cloud Project
+
+1. **Go to Google Cloud Console**
+   - Visit: https://console.cloud.google.com/
+
+2. **Create a New Project** (or select existing)
+   - Click "Select a project" → "New Project"
+   - Name it: "Spam Mail Classifier"
+   - Click "Create"
+
+3. **Enable Gmail API**
+   - In the Cloud Console, go to "APIs & Services" → "Library"
+   - Search for "Gmail API"
+   - Click on it and press "Enable"
+
+## Step 2: Create OAuth 2.0 Credentials
+
+1. **Go to Credentials**
+   - Navigate to "APIs & Services" → "Credentials"
+
+2. **Configure OAuth Consent Screen**
+   - Click "OAuth consent screen" tab
+   - Choose "External" (unless you have a Google Workspace)
+   - Fill in:
+     - App name: "Spam Mail Classifier"
+     - User support email: Your email
+     - Developer contact: Your email
+   - Click "Save and Continue"
+   - On Scopes page, click "Save and Continue"
+   - On Test users, add your Gmail address
+   - Click "Save and Continue"
+
+3. **Create OAuth 2.0 Client ID**
+   - Click "Credentials" tab
+   - Click "+ CREATE CREDENTIALS" → "OAuth client ID"
+   - Application type: "Web application"
+   - Name: "Spam Classifier Web Client"
+   - Authorized redirect URIs:
+     - Add: `http://localhost:5000/oauth2callback`
+   - Click "Create"
+
+4. **Download Credentials**
+   - A dialog will appear with Client ID and Client Secret
+   - Click "DOWNLOAD JSON"
+   - Save the file as `credentials.json` in your project folder
+   - Or use the template file and manually fill in the values
+
+## Step 3: Place Credentials File
+
+1. **Copy the downloaded JSON file**
+   - Rename it to exactly: `credentials.json`
+   - Place it in: `c:\Users\User\Desktop\SpamMailClassifier\credentials.json`
+
+2. **Verify the file structure** should look like:
+   ```json
+   {
+     "web": {
+       "client_id": "xxxxx.apps.googleusercontent.com",
+       "client_secret": "xxxxx",
+       "redirect_uris": ["http://localhost:5000/oauth2callback"],
+       ...
+     }
+   }
+   ```
+
+## Step 4: Run the Application
+
+1. **Start the Flask server**
+   ```bash
+   python app.py
+   ```
+
+2. **Open your browser**
+   - Go to: http://localhost:5000
+
+3. **Connect your Gmail**
+   - Click "🔐 Connect Gmail Account" button
+   - You'll be redirected to Google sign-in
+   - Choose your Gmail account
+   - Grant permissions to read your emails
+   - You'll be redirected back to the app
+
+4. **Fetch and Classify Emails**
+   - Once connected, click "📥 Fetch & Classify My Emails"
+   - Choose how many emails to fetch (10-100)
+   - The app will classify all email subjects as Spam or Ham
+
+## Security Notes
+
+⚠️ **IMPORTANT:**
+- Never share your `credentials.json` file
+- Add `credentials.json` to `.gitignore` if using Git
+- The app only reads email metadata (Subject, From, Date)
+- It does NOT read email body content
+- Your credentials are stored in session (temporary)
+
+## Troubleshooting
+
+### "Credentials file not found"
+- Make sure `credentials.json` is in the project root folder
+- Check the filename is exactly `credentials.json` (not .txt)
+
+### "Redirect URI mismatch"
+- Ensure you added `http://localhost:5000/oauth2callback` in Google Cloud Console
+- Make sure you're accessing the app at `http://localhost:5000` (not 127.0.0.1)
+
+### "Access blocked: This app's request is invalid"
+- Complete the OAuth consent screen setup
+- Add yourself as a test user
+- Make sure Gmail API is enabled
+
+### "The app is in testing mode"
+- This is normal for development
+- Click "Continue" when Google warns you
+- Only you (test users) can access the app
+
+## Features
+
+✅ **Manual Classification**
+- Enter any email subject manually
+- Choose classification model
+- Get instant spam/ham prediction
+
+✅ **Gmail Auto-Classification**
+- Connect your Gmail account
+- Fetch recent emails (up to 100)
+- Automatically classify all subjects
+- See statistics (spam %, ham %)
+- View results in organized table
+
+✅ **Multiple ML Models**
+- K Nearest Neighbour
+- Decision Tree
+- Logistic Regression (Best - 98.7% accuracy)
+- Naive Bayes
+- Random Forest
+- Support Vector Machine
+
+## Privacy
+
+🔒 The application:
+- Only accesses email metadata (subject, sender, date)
+- Does NOT read email body content
+- Does NOT modify or delete emails
+- Does NOT store emails on the server
+- Uses temporary session storage for credentials

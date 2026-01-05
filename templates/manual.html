@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMail Shield - Manual Classification</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="manual-page">
+  <div class="container">
+    <header class="header">
+      <h1>SmartMail Shield</h1>
+      <p class="subtitle">AI-Powered Email Security</p>
+      <a href="/" class="back-link">← Back to Home</a>
+    </header>
+
+    <!-- Manual Classification Section -->
+    <div class="card manual-section">
+      <div class="section-header">
+        <div class="section-icon">✍️</div>
+        <h2 class="section-title">Manual Classification</h2>
+      </div>
+      
+      <!-- Input Section -->
+      <div class="input-group">
+        <label for="emailInput">Enter the email subject</label>
+        <textarea id="emailInput" rows="6" placeholder="Paste email subject here..."></textarea>
+      </div>
+
+      <!-- Model Selection -->
+      <div class="input-group">
+        <label for="modelSelect">Choose the model</label>
+        <select id="modelSelect">
+          <option value="model1">K Nearest Neighbour</option>
+          <option value="model2">Decision Tree</option>
+          <option value="model3" selected>Logistic Regression (Best)</option>
+          <option value="model4">Naive Bayes</option>
+          <option value="model5">Random Forest</option>
+          <option value="model6">Support Vector Machine</option>
+        </select>
+      </div>
+
+      <!-- Classify Button -->
+      <button id="classifyButton" onclick="classifyEmail()" class="primary-btn">🔍 Classify Email</button>
+
+      <!-- Result Display -->
+      <div id="result" class="result-card">
+        <h3>Classification Result</h3>
+        <p id="classificationOutput" class="result-text"></p>
+      </div>
+
+      <!-- Performance Metrics -->
+      <div id="metrics" class="metrics-card">
+        <h3>Model Performance</h3>
+        <div class="metrics-grid">
+          <p id="accuracy" class="metric-item">Accuracy: -</p>
+          <p id="precision" class="metric-item">Precision: -</p>
+          <p id="recall" class="metric-item">Recall: -</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="/gmail" class="switch-link modern-switch">Switch to Gmail Integration →</a>
+  </div>
+
+  <script src="/static/scripts.js"></script>
+</body>
+</html>

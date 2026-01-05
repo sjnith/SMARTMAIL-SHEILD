@@ -1,0 +1,10 @@
+*.pyc
+__pycache__/
+*.pkl
+models/
+credentials.json
+*.log
+.env
+venv/
+env/
+.git/
